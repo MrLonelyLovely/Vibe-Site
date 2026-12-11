@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raymond ｜ 项目经理 ｜ 物联网卡（方案A · 清爽单栏）</title>
+<style>
+  :root{
+    --bg:#ffffff; --text:#1f2328; --muted:#6b7280; --line:#e8eaed;
+    --accent:#2563eb; --accent-soft:#eff4ff; --ph:#f3f4f6; --maxw:760px;
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  section[id]{scroll-margin-top:76px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* 顶部导航 */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:700;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+  .brand::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .nav ul{list-style:none;display:flex;gap:30px;margin:0;padding:0;font-size:14px;color:var(--muted)}
+  .nav ul a{display:inline-flex;align-items:center;min-height:44px;position:relative}
+  .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s ease}
+  .nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1)}
+  .nav a:hover,.nav a.active{color:var(--accent)}
+
+  /* 首页 */
+  .hero{padding-top:112px;padding-bottom:104px;position:relative}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:600;margin:0 0 18px}
+  .hero h1{font-size:clamp(44px,8vw,72px);line-height:1.1;margin:0 0 18px;letter-spacing:-.01em;font-weight:700}
+  .hero .tagline{font-size:clamp(18px,2.6vw,22px);margin:0 0 14px;font-weight:500}
+  .hero .intro{color:var(--muted);margin:0 0 36px;max-width:560px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 24px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid var(--text);transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s}
+  .btn.primary{background:var(--text);color:#fff;box-shadow:0 8px 20px -12px rgba(17,24,39,.6)}
+  .btn .arr{transition:transform .25s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:hover .arr{transform:translateY(2px)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* 区块 */
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  .sec-title{display:flex;align-items:baseline;gap:14px;margin:0 0 36px}
+  .sec-title .num{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.1em}
+  .sec-title h2{font-size:28px;margin:0;font-weight:700}
+  h3{font-size:18px;margin:0 0 6px}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+
+  /* 关于我 */
+  .about p{margin:0 0 18px;font-size:17px}
+  .about p:last-child{margin-bottom:0}
+
+  /* 简历 */
+  .resume-group{margin-bottom:44px}
+  .resume-group:last-child{margin-bottom:0}
+  .resume-group > h3{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:.06em;margin-bottom:18px}
+  .entry{padding:20px 0;border-top:1px dashed var(--line)}
+  .entry:first-of-type{border-top:none;padding-top:0}
+  .entry .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .entry .meta .time{color:var(--muted);font-size:14px;white-space:nowrap}
+  .entry .role{font-weight:600;font-size:17px}
+  .entry ul{margin:10px 0 0;padding-left:18px;color:#3b4148}
+  .entry li{margin:4px 0}
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:var(--ph);border-radius:999px;padding:6px 14px;font-size:14px;color:#374151}
+  .dl{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;color:var(--accent);font-weight:500;font-size:15px;border-bottom:1px solid transparent}
+  .dl:hover{border-color:var(--accent)}
+
+  /* 作品集 */
+  .works{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .work{border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
+  .work:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(17,24,39,.25);border-color:#d4d8dd}
+  .ph{aspect-ratio:16/10;background-color:#f5f7fa;background-image:radial-gradient(#dde3ec 1px,transparent 1.2px);background-size:18px 18px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:#8b95a5;font-size:13px;letter-spacing:.06em;border-bottom:1px solid var(--line);transition:background-color .3s}
+  .ph svg{width:64px;height:44px;filter:drop-shadow(0 6px 10px rgba(37,99,235,.10));transition:transform .35s ease}
+  .work:hover .ph svg{transform:translateY(-3px)}
+  .work:hover .ph{background-color:#f1f5fd}
+  .work .body{padding:18px 20px 20px}
+  .work h3{font-size:17px}
+  .work p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+  .work .kv{margin-top:12px;font-size:14px;color:#3b4148}
+  .work .kv b{font-weight:600;color:var(--text)}
+
+  /* 联系 */
+  .contact-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .contact-list li{display:flex;gap:18px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .contact-list .k{width:112px;flex:none;color:var(--muted);font-size:14px;white-space:nowrap}
+  .contact-list a:hover{color:var(--accent)}
+  .closing{margin-top:28px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;color:#9ca3af;font-size:13px;text-align:center}
+
+  /* 滚动淡入上浮 */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+  .hero-anim{opacity:0;transform:translateY(16px);animation:heroIn .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+  @keyframes heroIn{to{opacity:1;transform:none}}
+
+  @media (max-width:720px){
+    .wrap{padding:0 20px}
+    .nav ul{gap:18px;font-size:14px}
+    .sec-title h2{font-size:24px}
+    .hero{padding-top:72px;padding-bottom:64px}
+    section{padding:60px 0}
+    .works{grid-template-columns:1fr}
+    .nav .hide-sm{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal,.hero-anim{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .btn,.work{transition:none!important}
+    .btn:hover,.work:hover{transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Raymond</a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#resume">简历</a></li>
+        <li><a href="#works">作品集</a></li>
+        <li class="hide-sm"><a href="#contact">联系方式</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" style="border-top:none">
+    <p class="eyebrow hero-anim" style="--d:.05s">个人简历 ｜ 作品集</p>
+    <h1 class="hero-anim" style="--d:.15s">Raymond</h1>
+    <p class="tagline hero-anim" style="--d:.25s">项目经理 ｜ 物联网卡</p>
+    <p class="intro hero-anim" style="--d:.35s">[一句话说明你能带来什么，例如：负责需求梳理、跨团队推进和上线交付]</p>
+    <div class="btns hero-anim" style="--d:.45s">
+      <a class="btn primary" href="#resume">查看简历 <span class="arr" aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="#works">查看作品 <span class="arr" aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section id="about" class="wrap about">
+    <div class="sec-title reveal"><span class="num">01</span><h2>关于我</h2></div>
+    <p class="reveal">我是谁：[现在做什么、在哪个行业、主要负责哪一块]</p>
+    <p class="reveal" style="--d:.08s">我怎么做事：[你习惯怎么推进项目，比如先把需求讲清楚、对齐各方、盯进度和风险]</p>
+    <p class="reveal" style="--d:.16s">我在提升什么：[例如产品能力、英语]</p>
+  </section>
+
+  <section id="resume" class="wrap">
+    <div class="sec-title reveal"><span class="num">02</span><h2>简历</h2></div>
+
+    <div class="resume-group reveal">
+      <h3>工作经历</h3>
+      <div class="entry">
+        <div class="meta"><span class="role">[公司] ｜ [职位]</span><span class="time">[时间]</span></div>
+        <ul><li>[成果：做成的事]</li><li>[成果：做成的事]</li></ul>
+      </div>
+      <div class="entry">
+        <div class="meta"><span class="role">[公司] ｜ [职位]</span><span class="time">[时间]</span></div>
+        <ul><li>[成果：做成的事]</li><li>[成果：做成的事]</li></ul>
+      </div>
+    </div>
+
+    <div class="resume-group reveal">
+      <h3>项目经历</h3>
+      <div class="entry">
+        <div class="meta"><span class="role">[项目名称]</span><span class="time">[时间]</span></div>
+        <ul><li>背景：[为什么做]</li><li>我的职责：[你负责的部分]</li><li>结果：[结果]</li></ul>
+      </div>
+      <div class="entry">
+        <div class="meta"><span class="role">[项目名称]</span><span class="time">[时间]</span></div>
+        <ul><li>背景：[为什么做]</li><li>我的职责：[你负责的部分]</li><li>结果：[结果]</li></ul>
+      </div>
+    </div>
+
+    <div class="resume-group reveal">
+      <h3>教育背景</h3>
+      <div class="entry">
+        <div class="meta"><span class="role">[学校] ｜ [专业]</span><span class="time">[时间]</span></div>
+      </div>
+    </div>
+
+    <div class="resume-group reveal">
+      <h3>技能</h3>
+      <div class="skills">
+        <span class="chip">[技能：如项目管理]</span>
+        <span class="chip">[技能：如需求分析]</span>
+        <span class="chip">[技能：如文档与协作工具]</span>
+        <span class="chip">[技能]</span>
+      </div>
+    </div>
+
+    <a class="dl reveal" href="#">↓ 下载 PDF 简历（[待放入 PDF 文件]）</a>
+  </section>
+
+  <section id="works" class="wrap">
+    <div class="sec-title reveal"><span class="num">03</span><h2>作品集</h2></div>
+    <div class="works">
+      <article class="work reveal">
+        <div class="ph"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="6" fill="#fff" stroke="#c9d3e2" stroke-width="1.5"/><path d="M1 10h62" stroke="#e3e8f0" stroke-width="1.5"/><circle cx="7" cy="5.5" r="1.6" fill="#c9d3e2"/><circle cx="12.5" cy="5.5" r="1.6" fill="#c9d3e2"/><circle cx="18" cy="5.5" r="1.6" fill="#c9d3e2"/><rect x="8" y="17" width="20" height="3" rx="1.5" fill="#dbe4f3"/><rect x="8" y="24" width="32" height="3" rx="1.5" fill="#e6ecf5"/><rect x="8" y="31" width="26" height="3" rx="1.5" fill="#e6ecf5"/><rect x="44" y="17" width="12" height="17" rx="2" fill="#eaf0fb" stroke="#c9d7f0"/></svg><span>[作品截图]</span></div>
+        <div class="body">
+          <h3>[作品名称 1]</h3>
+          <p>[一句话说明这是什么]</p>
+          <p class="kv"><b>我负责：</b>[你做的部分]</p>
+          <p class="kv"><b>结果：</b>[结果]</p>
+        </div>
+      </article>
+      <article class="work reveal" style="--d:.08s">
+        <div class="ph"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="6" fill="#fff" stroke="#c9d3e2" stroke-width="1.5"/><path d="M1 10h62" stroke="#e3e8f0" stroke-width="1.5"/><circle cx="7" cy="5.5" r="1.6" fill="#c9d3e2"/><circle cx="12.5" cy="5.5" r="1.6" fill="#c9d3e2"/><circle cx="18" cy="5.5" r="1.6" fill="#c9d3e2"/><rect x="8" y="17" width="20" height="3" rx="1.5" fill="#dbe4f3"/><rect x="8" y="24" width="32" height="3" rx="1.5" fill="#e6ecf5"/><rect x="8" y="31" width="26" height="3" rx="1.5" fill="#e6ecf5"/><rect x="44" y="17" width="12" height="17" rx="2" fill="#eaf0fb" stroke="#c9d7f0"/></svg><span>[作品截图]</span></div>
+        <div class="body">
+          <h3>[作品名称 2]</h3>
+          <p>[一句话说明这是什么]</p>
+          <p class="kv"><b>我负责：</b>[你做的部分]</p>
+          <p class="kv"><b>结果：</b>[结果]</p>
+        </div>
+      </article>
+      <article class="work reveal">
+        <div class="ph"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="6" fill="#fff" stroke="#c9d3e2" stroke-width="1.5"/><path d="M1 10h62" stroke="#e3e8f0" stroke-width="1.5"/><circle cx="7" cy="5.5" r="1.6" fill="#c9d3e2"/><circle cx="12.5" cy="5.5" r="1.6" fill="#c9d3e2"/><circle cx="18" cy="5.5" r="1.6" fill="#c9d3e2"/><rect x="8" y="17" width="20" height="3" rx="1.5" fill="#dbe4f3"/><rect x="8" y="24" width="32" height="3" rx="1.5" fill="#e6ecf5"/><rect x="8" y="31" width="26" height="3" rx="1.5" fill="#e6ecf5"/><rect x="44" y="17" width="12" height="17" rx="2" fill="#eaf0fb" stroke="#c9d7f0"/></svg><span>[作品截图]</span></div>
+        <div class="body">
+          <h3>[作品名称 3]</h3>
+          <p>[一句话说明这是什么]</p>
+          <p class="kv"><b>我负责：</b>[你做的部分]</p>
+          <p class="kv"><b>结果：</b>[结果]</p>
+        </div>
+      </article>
+      <article class="work reveal" style="--d:.08s">
+        <div class="ph"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="6" fill="#fff" stroke="#c9d3e2" stroke-width="1.5"/><path d="M1 10h62" stroke="#e3e8f0" stroke-width="1.5"/><circle cx="7" cy="5.5" r="1.6" fill="#c9d3e2"/><circle cx="12.5" cy="5.5" r="1.6" fill="#c9d3e2"/><circle cx="18" cy="5.5" r="1.6" fill="#c9d3e2"/><rect x="8" y="17" width="20" height="3" rx="1.5" fill="#dbe4f3"/><rect x="8" y="24" width="32" height="3" rx="1.5" fill="#e6ecf5"/><rect x="8" y="31" width="26" height="3" rx="1.5" fill="#e6ecf5"/><rect x="44" y="17" width="12" height="17" rx="2" fill="#eaf0fb" stroke="#c9d7f0"/></svg><span>[作品截图]</span></div>
+        <div class="body">
+          <h3>[作品名称 4]</h3>
+          <p>[一句话说明这是什么]</p>
+          <p class="kv"><b>我负责：</b>[你做的部分]</p>
+          <p class="kv"><b>结果：</b>[结果]</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="sec-title reveal"><span class="num">04</span><h2>联系方式</h2></div>
+    <ul class="contact-list reveal">
+      <li><span class="k">邮箱</span><a href="#">[你的邮箱]</a></li>
+      <li><span class="k">微信（可选）</span><span>[你的微信号]</span></li>
+      <li><span class="k">GitHub（可选）</span><a href="https://github.com/MrLonelyLovely">MrLonelyLovely</a></li>
+    </ul>
+    <p class="closing reveal">欢迎联系我，了解更多项目细节。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Raymond ｜ <span class="muted">方案A · 清爽单栏</span></div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  // 导航高亮当前区块
+  var links = document.querySelectorAll('.nav a[href^="#"]');
+  var secs = ['about','resume','works','contact'].map(function(id){return document.getElementById(id);});
+  function spy(){
+    var cur = null;
+    secs.forEach(function(s){ if (s && s.getBoundingClientRect().top < window.innerHeight*0.4) cur = s.id; });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+cur); });
+  }
+  window.addEventListener('scroll', spy, {passive:true});
+  spy();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raymond ｜ 项目经理 ｜ 物联网卡（方案D · 时间线）</title>
+<style>
+  :root{
+    --bg:#f6f1e7; --paper:#fbf8f1; --text:#2a2622; --muted:#7a7166; --line:#ddd3c2;
+    --accent:#8a3b2e; --node:#8a3b2e;
+    --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  section[id]{scroll-margin-top:76px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+
+  /* 顶部细导航 */
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;font-size:14px}
+  .top .brand{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.04em}
+  .top ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;color:var(--muted)}
+  .top a{display:inline-flex;align-items:center;min-height:44px}
+  .top{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .top a:hover{color:var(--accent)}
+
+  /* 首屏：杂志式排版 */
+  .hero{padding:100px 0 90px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
+  .kicker{font-size:13px;letter-spacing:.28em;color:var(--accent);margin:0 0 22px;font-weight:600}
+  .hero h1{font-family:var(--serif);font-size:clamp(52px,9vw,104px);line-height:1.05;margin:0 0 20px;font-weight:700;letter-spacing:.01em}
+  .hero .tagline{font-family:var(--serif);font-size:clamp(20px,2.8vw,26px);margin:0}
+  .hero aside{border-left:1px solid var(--line);padding-left:28px}
+  .hero aside p{margin:0 0 22px;color:#4f4840}
+  .hero .links{display:flex;flex-direction:column;gap:8px;font-size:15px}
+  .hero .links a{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:500;min-height:40px}
+  .hero .links a::before{content:"";width:18px;height:1px;background:var(--accent);transition:width .3s}
+  .hero .links a:hover::before{width:30px}
+
+  /* 章节 */
+  section.chapter{padding:80px 0;border-top:1px solid var(--line)}
+  .ch-head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;margin-bottom:44px;align-items:baseline}
+  .ch-head .no{font-family:var(--serif);font-size:15px;color:var(--accent);letter-spacing:.12em}
+  .ch-head h2{font-family:var(--serif);font-size:36px;margin:0;font-weight:700}
+  .ch-body{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
+  .ch-body .spacer{}
+
+  .about p{font-family:var(--serif);font-size:19px;margin:0 0 18px;max-width:680px}
+
+  /* 时间线 */
+  .tl{position:relative;padding-left:0}
+  .tl-group + .tl-group{margin-top:56px}
+  .tl-group > h3{font-family:var(--serif);font-size:20px;margin:0 0 26px;font-weight:700;display:flex;align-items:center;gap:14px}
+  .tl-group > h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .timeline{position:relative;list-style:none;margin:0;padding:0 0 0 36px}
+  /* 竖线：随滚动从上往下画出 */
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .timeline::after{content:"";position:absolute;left:7px;top:8px;width:1px;background:var(--accent);height:calc((100% - 16px) * var(--p,0));transition:height .15s linear}
+  .tl-item{position:relative;padding:0 0 40px 0;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item.in{opacity:1;transform:none}
+  .tl-item .dot{position:absolute;left:-36px;top:9px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid var(--accent);transition:background .4s ease .25s,transform .4s ease .25s;transform:scale(.6)}
+  .tl-item.in .dot{background:var(--accent);transform:scale(1)}
+  .tl-item .time{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:600;margin:0 0 4px}
+  .tl-item h4{font-family:var(--serif);font-size:22px;margin:0 0 8px;font-weight:700}
+  .tl-item h4 small{font-family:var(--sans);font-size:15px;color:var(--muted);font-weight:400;margin-left:8px}
+  .tl-item ul{margin:0;padding-left:18px;color:#4a433b}
+  .tl-item li{margin:3px 0}
+
+  .dl{display:inline-flex;align-items:center;gap:8px;margin-top:36px;border:1px solid var(--text);padding:10px 24px;min-height:48px;font-size:15px;letter-spacing:.02em;transition:background .25s,color .25s}
+  .dl:hover{background:var(--text);color:var(--bg)}
+
+  /* 作品集：编辑式列表 */
+  .worklist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .worklist li{border-bottom:1px solid var(--line)}
+  .worklist a{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.2fr) 230px;gap:28px;align-items:center;padding:28px 0;transition:padding .3s ease,background .3s}
+  .worklist a:hover{padding-left:14px;padding-right:14px;background:var(--paper)}
+  .worklist .idx{font-family:var(--serif);font-size:20px;color:var(--accent)}
+  .worklist h4{font-family:var(--serif);font-size:22px;margin:0;font-weight:700}
+  .worklist .desc{margin:0;color:#4a433b;font-size:15px}
+  .worklist .thumb{aspect-ratio:16/10;border:1px solid var(--line);background-color:#f1ebde;background-image:radial-gradient(#dcd2bf 1px,transparent 1.2px);background-size:16px 16px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:#9a8f7d;font-size:12px;letter-spacing:.06em;transition:transform .4s}
+  .worklist .thumb svg{width:52px;height:36px}
+  .worklist a:hover .thumb{transform:scale(1.03)}
+
+  /* 联系 */
+  .contact .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .contact dl{margin:0;display:grid;grid-template-columns:130px 1fr;row-gap:14px;font-size:16px}
+  .contact dt{color:var(--muted);font-size:14px;padding-top:3px}
+  .contact dd{margin:0}
+  .contact dd a{border-bottom:1px solid var(--line)}
+  .contact dd a:hover{border-color:var(--accent);color:var(--accent)}
+  .contact .closing{font-family:var(--serif);font-size:22px;margin:0}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between}
+
+  /* 动画 */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+  .hero-in{opacity:0;animation:heroIn 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+  @keyframes heroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding:64px 0 56px;gap:32px}
+    .hero aside{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:22px}
+    .ch-head,.ch-body{grid-template-columns:1fr;gap:8px}
+    .worklist a{grid-template-columns:40px minmax(0,1fr);gap:12px 16px}
+    .worklist .desc{grid-column:2}
+    .worklist .thumb{grid-column:1 / -1;width:100%;max-width:none;margin-top:4px}
+    .worklist a{padding:22px 0}
+    .contact .grid2{grid-template-columns:1fr;gap:32px}
+    section.chapter{padding:60px 0}
+    .top ul{gap:4px;font-size:13px}
+    .top ul a{padding:0 7px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal,.hero-in,.tl-item{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .tl-item .dot{background:var(--accent)!important;transform:none!important;transition:none!important}
+    .worklist a,.worklist .thumb{transition:none!important}
+    .worklist a:hover .thumb{transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Raymond</a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#resume">履历</a></li>
+        <li><a href="#works">作品</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker hero-in" style="--d:.05s">个人简历 ｜ 作品集</p>
+      <h1 class="hero-in" style="--d:.15s">Raymond</h1>
+      <p class="tagline hero-in" style="--d:.28s">项目经理 ｜ 物联网卡</p>
+    </div>
+    <aside class="hero-in" style="--d:.4s">
+      <p>[一句话说明你能带来什么，例如：负责需求梳理、跨团队推进和上线交付]</p>
+      <div class="links">
+        <a href="#resume">沿时间线看履历</a>
+        <a href="#works">查看作品</a>
+      </div>
+    </aside>
+  </section>
+
+  <section id="about" class="chapter about">
+    <div class="ch-head reveal"><span class="no">第一章</span><h2>关于我</h2></div>
+    <div class="ch-body">
+      <div class="spacer"></div>
+      <div>
+        <p class="reveal">我是谁：[现在做什么、在哪个行业、主要负责哪一块]</p>
+        <p class="reveal" style="--d:.1s">我怎么做事：[你习惯怎么推进项目，比如先把需求讲清楚、对齐各方、盯进度和风险]</p>
+        <p class="reveal" style="--d:.2s">我在提升什么：[例如产品能力、英语]</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume" class="chapter">
+    <div class="ch-head reveal"><span class="no">第二章</span><h2>履历时间线</h2></div>
+    <div class="ch-body">
+      <div class="spacer"></div>
+      <div class="tl">
+        <div class="tl-group">
+          <h3 class="reveal">工作经历</h3>
+          <ol class="timeline" data-line>
+            <li class="tl-item"><span class="dot"></span>
+              <p class="time">[时间]</p>
+              <h4>[公司]<small>[职位]</small></h4>
+              <ul><li>[成果：做成的事]</li><li>[成果：做成的事]</li></ul>
+            </li>
+            <li class="tl-item"><span class="dot"></span>
+              <p class="time">[时间]</p>
+              <h4>[公司]<small>[职位]</small></h4>
+              <ul><li>[成果：做成的事]</li><li>[成果：做成的事]</li></ul>
+            </li>
+            <li class="tl-item"><span class="dot"></span>
+              <p class="time">[时间]</p>
+              <h4>[公司]<small>[职位]</small></h4>
+              <ul><li>[成果：做成的事]</li></ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tl-group">
+          <h3 class="reveal">项目经历</h3>
+          <ol class="timeline" data-line>
+            <li class="tl-item"><span class="dot"></span>
+              <p class="time">[时间]</p>
+              <h4>[项目名称]</h4>
+              <ul><li>背景：[为什么做]</li><li>我的职责：[你负责的部分]</li><li>结果：[结果]</li></ul>
+            </li>
+            <li class="tl-item"><span class="dot"></span>
+              <p class="time">[时间]</p>
+              <h4>[项目名称]</h4>
+              <ul><li>背景：[为什么做]</li><li>我的职责：[你负责的部分]</li><li>结果：[结果]</li></ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tl-group">
+          <h3 class="reveal">教育背景</h3>
+          <ol class="timeline" data-line>
+            <li class="tl-item"><span class="dot"></span>
+              <p class="time">[时间]</p>
+              <h4>[学校]<small>[专业]</small></h4>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tl-group">
+          <h3 class="reveal">技能</h3>
+          <p class="reveal" style="color:#4a433b;margin:0">[技能：如项目管理]　｜　[技能：如需求分析]　｜　[技能：如文档与协作工具]　｜　[技能]</p>
+        </div>
+
+        <a class="dl reveal" href="#">↓ 下载 PDF 简历（[待放入]）</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="chapter">
+    <div class="ch-head reveal"><span class="no">第三章</span><h2>作品集</h2></div>
+    <ul class="worklist">
+      <li class="reveal"><a href="#">
+        <span class="idx">01</span>
+        <h4>[作品名称 1]</h4>
+        <p class="desc">[一句话说明这是什么]<br>我负责：[你做的部分] ｜ 结果：[结果]</p>
+        <span class="thumb"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="6" fill="#fbf8f1" stroke="#cfc3ad" stroke-width="1.5"/><path d="M1 10h62" stroke="#e4dac8" stroke-width="1.5"/><circle cx="7" cy="5.5" r="1.6" fill="#cfc3ad"/><circle cx="12.5" cy="5.5" r="1.6" fill="#cfc3ad"/><circle cx="19" cy="5.5" r="1.6" fill="#cfc3ad"/><rect x="8" y="17" width="20" height="3" rx="1.5" fill="#e6d3cb"/><rect x="8" y="24" width="32" height="3" rx="1.5" fill="#e8dfcf"/><rect x="8" y="31" width="26" height="3" rx="1.5" fill="#e8dfcf"/><rect x="44" y="17" width="12" height="17" rx="2" fill="#f3e6e1" stroke="#dcc4ba"/></svg><span>[作品截图]</span></span>
+      </a></li>
+      <li class="reveal"><a href="#">
+        <span class="idx">02</span>
+        <h4>[作品名称 2]</h4>
+        <p class="desc">[一句话说明这是什么]<br>我负责：[你做的部分] ｜ 结果：[结果]</p>
+        <span class="thumb"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="6" fill="#fbf8f1" stroke="#cfc3ad" stroke-width="1.5"/><path d="M1 10h62" stroke="#e4dac8" stroke-width="1.5"/><circle cx="7" cy="5.5" r="1.6" fill="#cfc3ad"/><circle cx="12.5" cy="5.5" r="1.6" fill="#cfc3ad"/><circle cx="19" cy="5.5" r="1.6" fill="#cfc3ad"/><rect x="8" y="17" width="20" height="3" rx="1.5" fill="#e6d3cb"/><rect x="8" y="24" width="32" height="3" rx="1.5" fill="#e8dfcf"/><rect x="8" y="31" width="26" height="3" rx="1.5" fill="#e8dfcf"/><rect x="44" y="17" width="12" height="17" rx="2" fill="#f3e6e1" stroke="#dcc4ba"/></svg><span>[作品截图]</span></span>
+      </a></li>
+      <li class="reveal"><a href="#">
+        <span class="idx">03</span>
+        <h4>[作品名称 3]</h4>
+        <p class="desc">[一句话说明这是什么]<br>我负责：[你做的部分] ｜ 结果：[结果]</p>
+        <span class="thumb"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="6" fill="#fbf8f1" stroke="#cfc3ad" stroke-width="1.5"/><path d="M1 10h62" stroke="#e4dac8" stroke-width="1.5"/><circle cx="7" cy="5.5" r="1.6" fill="#cfc3ad"/><circle cx="12.5" cy="5.5" r="1.6" fill="#cfc3ad"/><circle cx="19" cy="5.5" r="1.6" fill="#cfc3ad"/><rect x="8" y="17" width="20" height="3" rx="1.5" fill="#e6d3cb"/><rect x="8" y="24" width="32" height="3" rx="1.5" fill="#e8dfcf"/><rect x="8" y="31" width="26" height="3" rx="1.5" fill="#e8dfcf"/><rect x="44" y="17" width="12" height="17" rx="2" fill="#f3e6e1" stroke="#dcc4ba"/></svg><span>[作品截图]</span></span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="chapter contact">
+    <div class="ch-head reveal"><span class="no">第四章</span><h2>联系方式</h2></div>
+    <div class="ch-body">
+      <div class="spacer"></div>
+      <div class="grid2">
+        <p class="closing reveal">欢迎联系我，<br>了解更多项目细节。</p>
+        <dl class="reveal" style="--d:.1s">
+          <dt>邮箱</dt><dd><a href="#">[你的邮箱]</a></dd>
+          <dt>微信（可选）</dt><dd>[你的微信号]</dd>
+          <dt>GitHub（可选）</dt><dd><a href="https://github.com/MrLonelyLovely">MrLonelyLovely</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="padding:0"><span>© 2026 Raymond</span><span>方案D · 时间线</span></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 通用淡入
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  // 时间线节点依次出现
+  var items = document.querySelectorAll('.tl-item');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var tio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); }
+      });
+    }, {threshold:0.25, rootMargin:'0px 0px -12% 0px'});
+    items.forEach(function(el){ tio.observe(el); });
+  }
+
+  // 时间线竖线随滚动向下画出
+  var lines = document.querySelectorAll('[data-line]');
+  function drawLines(){
+    var vh = window.innerHeight;
+    lines.forEach(function(l){
+      var r = l.getBoundingClientRect();
+      var p = reduce ? 1 : (vh * 0.7 - r.top) / r.height;
+      p = Math.max(0, Math.min(1, p));
+      l.style.setProperty('--p', p.toFixed(3));
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(function(){ drawLines(); ticking = false; }); }
+  }, {passive:true});
+  window.addEventListener('resize', drawLines);
+  drawLines();
+
+  // 占位作品链接不跳转
+  document.querySelectorAll('.worklist a').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); });
+  });
+})();
+</script>
+</body>
+</html>
